@@ -1,0 +1,382 @@
+# georgeyabesh.com.au
+
+Personal site of George Yabesh, with a password-protected Mining Tools workspace. Hosted free on GitHub Pages from this repository, with the custom domain set in `CNAME` (DNS at VentraIP).
+
+> Keep this repository free of passwords and client data. It is public.
+
+## What is in this repository
+
+| File | What it is |
+|---|---|
+| `index.html` | The public site: profile, experience, projects, Mining Tools teaser, contact |
+| `tools.html` | The Mining Tools workspace. All tool code is **encrypted** inside this file (AES-256-GCM, key from the password with PBKDF2-SHA-256, 600,000 iterations) and is decrypted in the browser after the password is entered |
+| `George-Yabesh-Resume.pdf` | Two-page resume linked from the site |
+| `og-image.png` | Preview image for links shared on LinkedIn, Teams and similar |
+| `robots.txt`, `sitemap.xml` | Search engine files. `tools.html` is marked `noindex` and left out of the sitemap |
+| `CNAME` | Custom domain for GitHub Pages |
+| `README.md` | This file |
+
+Visitor analytics: GoatCounter (account `georgeyabesh`). Resume downloads are logged as the event `resume-download`.
+
+## Updating the site
+
+1. Get the updated files (a zip from Claude, or your own edits).
+2. On GitHub, open this repository, choose **Add file → Upload files**, drag in every file, then **Commit changes**.
+3. GitHub Pages republishes within about a minute. Hard-refresh the page (or open it in a private window) to see the change.
+
+## Mining Tools workspace (`tools.html`)
+
+One password opens six tabs:
+
+| Tab | Purpose |
+|---|---|
+| **OreLogic** | Explore-to-market cost estimator, financial model and consulting quotes (guide below) |
+| **MineCAD 3D** | 3D CAD, block model interrogator and long-term schedule (guide below) |
+| **BlastBench** | Open-pit drill and blast pattern design, loading, tie-ups, printable maps and a **3D view** of every hole |
+| **Mine Scheduling** | Weekly (two-week) production planner with conformance and a PDF weekly report |
+| **Fleet Costs** | The earlier fleet-driven cost studio (classic), kept for comparison |
+
+Things to know:
+
+- **The site holds a snapshot.** A tool change means rebuilding `tools.html` and uploading it again.
+- **Data stays in your browser.** Saved projects and plans live in that browser's storage on that device. Nothing is uploaded anywhere. Export files to back up or to move between devices.
+- **The password is not written here.** The repository is public. Choose a longer passphrase if the tools ever hold anything sensitive; the encrypted file can be attacked offline if the password is guessable.
+
+---
+
+## OreLogic estimator: user guide
+
+### The workflow
+
+The left menu runs in order:
+
+| Step | Page | What you do there |
+|---|---|---|
+| $ | **Quotes** | Consulting quotes (see below) |
+| ◆ | **Projects** | Create, open, duplicate, export or delete client projects, grouped by client. "Back up all projects" saves every project to one file. "Import project file" brings them back |
+| 1 | **Project** | Client, site, prepared by, reviewed by, revision, study class, currency and notes. Choose the perspective: **Mine operator** or **Contractor**. Changing commodity rebuilds the flow from the library |
+| 2 | **Process & scope** | The commodity's process flow. Click any step to include or exclude it; excluded steps grey out and drop out of the estimate. Presets: whole of project, feasibility scope, operations only, mining contract, drill and blast only, load and haul only, exploration programme, study and approvals, logistics only. You can also set one costing model for every included step |
+| 3 | **Schedule** | Life-of-mine volumes by year: ore kt, grade and waste kBCM. Use the generator, paste from Excel, or **Import from MineCAD**. Set densities, plant capacity (excess ore is stockpiled and fed later at blended grade), pre-production years and disturbance per Mt |
+| 4 | **Cost steps** | One included step at a time: choose the costing model, set calculator inputs, edit the cost lines |
+| 5 | **Revenue & finance** | Price, FX, royalty, recovery and payability; discount rate, tax, escalation and working capital; a WACC (CAPM) helper; cut-off grades |
+| 6 | **Results** | KPIs, annual cash flow, value bridge, spend by phase, cost or rate schedule by step, unit costs, full cash flow table, model checks |
+| 7 | **Risk & scenarios** | Tornado, spider plot, two-way grid, break-even changes, Monte Carlo, saved scenarios |
+| 8 | **Report** | A4 PDF report with selectable sections, a cash flow CSV and the project file |
+
+The **Process library** shows the full value chain and step descriptions for each commodity. The iron ore flow follows the Rio Tinto Pilbara process diagram.
+
+### Commodities
+
+The library covers eight commodities:
+
+- Iron ore (DSO, rail and port)
+- Gold (CIL)
+- Lithium (spodumene concentrate)
+- Copper concentrate
+- Nickel sulphide concentrate
+- Coal (CHPP, rail and port)
+- Mineral sands (HMC)
+- Bauxite
+
+### Phases and steps
+
+| Phase | Steps |
+|---|---|
+| **Explore** | Tenure, heritage and access; mapping, geochemistry and geophysics; exploration and resource drilling; resource and reserve estimation |
+| **Study & approve** | Metallurgical testwork; engineering studies (scoping, PFS, DFS); environmental and statutory approvals |
+| **Build** | Site infrastructure; pre-strip and mine development; process plant construction; indirects, owner's costs and contingency (as % of direct capital) |
+| **Mine** | Clearing and topsoil; drill and blast; load and haul; ancillary fleet; dewatering; grade control; ROM and rehandle; technical services and management |
+| **Process** | Crushing and screening; the commodity's main circuit; tailings and water |
+| **Transport & market** | Stockpile and load-out; road haulage; rail; port and ship loading; ocean freight; marketing and sales |
+| **Site support** | Site G&A, camp and FIFO; sustaining capital |
+| **Close** | Progressive rehabilitation, MRF levy, final closure and monitoring |
+
+### Costing models
+
+Each step can use any of these models. Under **Contractor**, the price is your revenue; under **Mine operator**, the price is your cost when the step is contracted.
+
+| Model | Price |
+|---|---|
+| Owner-operated | Price equals the cost build-up |
+| Cost plus | Build-up × (1 + overhead) × (1 + margin) |
+| Unit rate | Rate × the step's driver (e.g. $/BCM, $/t, $/t·km), with optional rise and fall. Shows the break-even rate |
+| Schedule of rates | Each cost line gets its own mark-up |
+| Lump sum | Fixed total, spread in proportion to the work |
+| Hourly hire | Wet or dry hire rate × equipment hours from the calculator |
+| Cost reimbursable | Cost × (1 + fee) + monthly management fee |
+| Target cost | Cost + fee × target + share × (target − cost). The target is fixed at the base case, so risk runs show the pain/gain share working |
+
+### Cost lines
+
+Each line has a type, quantity, unit and rate. Tick **Cap** to capitalise and depreciate a line over its life.
+
+| Type | Cost |
+|---|---|
+| Per unit | Driver × qty × rate |
+| Per year | Qty × rate in each active year |
+| One-off | Qty × rate in a chosen year (Y-3 … Y-1, Y1 … YN, or Closure) |
+| % of capital | Percentage of Build-phase direct capital in the same year |
+| % of revenue | Percentage of gross revenue in the year |
+
+**Drivers** come from the schedule and the calculators: BCM, tonnes, tonnes processed, product (dry and wet), payable units, hectares, metres drilled, kg of explosives, holes, rig hours, excavator hours, truck hours, grade control metres, road and rail tonne-km.
+
+### Calculators
+
+| Step | Inputs | Outputs |
+|---|---|---|
+| **Drill & blast** | Burden, spacing, bench, sub-drill, diameter, stemming, explosive density, penetration rate, redrill %, % ore and % waste blasted | Holes, metres, kg, powder factor, rig hours and rigs |
+| **Load & haul** | Dig rate, payload, loaded and empty speeds, fixed cycle time, year-1 haul distance and increase per year, availability and use | Excavator and truck hours and fleet numbers by year |
+| **Grade control** | Metres per kt of ore | Grade control metres |
+| **Road haulage** | Distance, payload, speeds, fixed time, hours per truck | Trips, truck hours and fleet |
+| **Rail** | Distance | Tonne-km |
+
+### Financial model
+
+**Operator view**
+
+- **Revenue.** Bulk products are priced per tonne, with a grade adjustment for iron ore and a lump premium. Gold is priced per payable ounce less refining, with the WA royalty-free ounces applied. Concentrates are priced per tonne of concentrate, or per payable metal less TC/RC.
+- **Royalty.** On CFR sales with freight in scope, royalty is charged on FOB value.
+- **Expenses.** Exploration and studies are expensed. Build capital and capital cost lines depreciate straight line from first production. Tax losses carry forward. Working capital follows receivable and payable days.
+- **Outputs.** NPV pre- and post-tax, IRR, MIRR, payback, discounted payback, peak funding, NPV/capex, C1 and AISC per payable unit, and marginal and break-even cut-off grades.
+
+**Contractor view**
+
+- **Revenue and cost.** Revenue is the price of each step, cost is the build-up, and capital lines are the contractor's equipment.
+- **Outputs.** Contract value, margin on price, mark-up on cost, contract NPV and a rate schedule.
+
+**Cost-only estimates.** Turn revenue off (or let it switch off automatically for exploration or study scopes) to report total and present-value cost.
+
+### Risk
+
+| Tool | What it does |
+|---|---|
+| Tornado | Each variable ±10, 20 or 30% |
+| Spider plot | The five most sensitive variables, −30% to +30% |
+| Two-way grid | Any two variables against each other |
+| Break-evens | How far each variable can move alone before NPV reaches zero |
+| Monte Carlo | Triangular distributions on any variables, 100 to 5,000 runs; P10/P50/P90, chance of loss, histogram and S-curve |
+| Scenarios | Presets (low price, high cost, downside, upside, low productivity) or custom multipliers, saved with the project |
+
+Variables: price, FX, grade, recovery, mining rate, opex, capex, labour, energy and fuel, explosives, consumables, haul distance, productivity, discount rate and contract rates.
+
+### Credibility notes
+
+- **Library rates are placeholders.** Every library rate and price is an illustrative placeholder in A$ real terms. Replace them with quotes, first-principles build-ups or benchmarks before using an estimate.
+- **AusIMM basis.** Study classes, contingency ranges (Table 1.1), capital build-up indirects (Table 1.2) and C1–C3 reporting follow the AusIMM Cost Estimation Handbook (2nd edition). The tool is not endorsed by The AusIMM.
+- **Royalty rates.** Defaults are WA ad valorem rates for guidance. Check the current Mining Regulations.
+- **Model checks.** The Results and Report pages run reconciliations and range checks; resolve any "Review" items before issuing.
+- **Not advice.** Not financial advice, and not a JORC Code statement.
+
+## Consulting quotes (OreLogic → Quotes)
+
+**Set up once.** Under **Business details and rates**, enter your name, ABN, contact details, GST registration, payment terms and hourly rates for four roles: Principal, Senior engineer, Engineer and Drafter/analyst. The default rates are placeholders.
+
+**Build a quote.**
+
+1. Choose **New quote** and enter the client, contact, project and site.
+2. Add services from the catalogue. Each comes with a task breakdown (hours by role) that you can edit, plus default deliverables:
+   - Drill and blast design: tasks per blast, plus set-up
+   - Drill and blast review
+   - Short-term planning: per two-week plan, plus set-up
+   - Cost estimation
+   - Feasibility study: scoping, PFS or DFS, with hours scaled ×0.5, ×1 or ×2.2
+   - Tender appraisal and submission
+3. For each service, choose **Fixed fee**, **Time and materials** (an estimate) or a **Monthly retainer**.
+4. Add expenses (flights, accommodation, vehicle, software) at cost, then set contingency, discount and deposit. GST is added at 10% if you are registered.
+5. Edit the assumptions and exclusions.
+6. Choose **Download quotation (PDF)**. The PDF has your letterhead, a fee summary, a task table and deliverables for each service, expenses, assumptions, exclusions, terms and an acceptance block.
+
+**Track and store.** Set each quote's status to Draft, Sent, Accepted or Declined. Quotes are saved in this browser.
+
+### Pricing strategy notes (review December 2026)
+
+The quote tool works, but its defaults price you as a small consultancy selling hours. Work through these points before sending real quotes.
+
+**1. Match the roles to a one-person business.** Default quotes cost tasks at Senior engineer, Engineer and Drafter rates. If you work alone, either:
+
+- use one Principal rate, or
+- treat the other roles as subcontractors at their cost plus a 15–25% margin.
+
+Otherwise the effective rate understates what you earn (about A$222/h on the sample quote).
+
+**2. Benchmark against hiring a contractor.** Clients will compare your price with hiring someone on contract. Recent WA listings (late 2026):
+
+| Contract role | Rate |
+|---|---|
+| Contract mining engineer (2:1 FIFO) | About A$120–125/h + super |
+| Production scheduler / mine engineer | About A$1,200–1,260/day + super |
+| Site project manager | About A$1,400–1,500/day |
+
+The A$240/h placeholder is about A$2,600 for an 11-hour day. That is defensible for a principal with SSE and Quarry Manager credentials, but only when the client is buying an outcome, not hours. Recheck these figures each year.
+
+**3. Price deliverables, not hours.** The tools make you faster than a typical engineer, so hourly billing penalises your efficiency.
+
+| Service | Suggested pricing |
+|---|---|
+| Drill and blast design | A price per blast, or a monthly design package |
+| Short-term planning | Tiered subscription (for example, two-week plans plus a monthly review) |
+| Drill and blast review | Fixed fee, plus an optional share of documented savings (powder factor, fragmentation, dig rate). Use the Parker Range 11,000 vs 7,200 BCM/day result as the proof point |
+| Feasibility studies and tenders | Fixed fee per stage gate (scoping, PFS, DFS), so clients can stop at each gate |
+
+**4. Hide contingency and use milestones.**
+
+- Don't show contingency as a separate line, because clients negotiate it out. Build it into the fee and set the quote's contingency to 0%.
+- Large miners rarely pay deposits. Offer milestone payments instead, and keep deposits for junior miners and new clients.
+
+**5. Cost in the overheads of running a business.**
+
+- Professional indemnity and public liability insurance (often a client requirement)
+- GST registration once turnover passes A$75k
+- Unbilled time: quoting, admin and travel
+- A handling fee on expenses (for example 10%), or a daily site rate that includes travel
+
+**6. Check your employment obligations first.** While you hold statutory roles (SSE, Quarry Manager) at your employer, outside consulting may need written approval. This matters most for work with contractors, suppliers or competitors. Check your employment contract and conflict-of-interest policy, and get legal and financial advice before you start trading. These notes are not legal or financial advice.
+
+**Planned changes to the quote tool.** These would bring the tool in line with this advice:
+
+- a single-principal mode with subcontractor margins
+- price-per-deliverable and subscription (tiered) pricing
+- an optional savings-share line for reviews
+- milestone payment schedules instead of a deposit
+- contingency built into the fee by default
+
+---
+
+## MineCAD 3D: user guide
+
+### 1 Data
+
+Drop files in, several at a time.
+
+| Type | Formats |
+|---|---|
+| Triangulations (surfaces and solids) | Surpac `.dtm` loaded with its `.str`; DXF `3DFACE` and polyface meshes, as exported by Vulcan, Deswik or Datamine; OBJ |
+| Strings (polylines and polygons) | Surpac `.str`; DXF polylines, lightweight polylines and lines |
+| Block models | CSV with centroid X, Y, Z, block sizes and attributes. Headers such as `XC/YC/ZC/XINC`, `X_CENTRE/DIM_X`, `XLENGTH` and `EAST/NORTH/RL` are detected; you can correct the columns. Sub-blocked models work |
+
+- **Solids.** Closed triangulations are detected as solids. You can change the type of any triangulation.
+- **Vulcan native files.** Vulcan `.00t` triangulations are a closed binary format, so export them to DXF first.
+- **Display.** Each object has a colour, visibility and opacity.
+
+### 2 Model
+
+**Grid and topography**
+
+- **Column grid.** Volumes are measured on vertical columns, 5 m by default. Each column is cut by the topography, the stage shells or solids, and the bench RLs.
+- **Cell size.** Smaller cells are more accurate but slower.
+
+**Benches.** Set a top RL and interval, or give a list of RLs.
+
+**Stages, pits and cutbacks.** List them in mining order. A stage can be one of three things:
+
+- a pit shell surface (mined between it and the topography)
+- a closed solid
+- a polygon string extruded between two RLs
+
+Any stage can also be clipped to a plan polygon. Each stage only takes material that earlier stages have not already taken, so nested cutbacks and separate pits are both handled without double counting.
+
+**Sequence within each bench.** The default mines from the ramp and follows the ramp's direction around the pit. MineCAD finds the ramp access point at each bench RL along the ramp string, and works out the direction from the way the ramp turns. You can also choose:
+
+- outward from an access point
+- west to east, east to west, south to north or north to south
+- a clockwise or anticlockwise override
+
+**Material classification.** Rules are checked in order and the first match wins. Each rule can combine elements with and/or, for example Fe ≥ 58 and SiO2 < 6. Classes are flagged ore or waste and have a density, or take density from a block model attribute. You choose which grades are reported. Default cut-offs are set by commodity: Fe 50/58, Au 0.5/1.5, Cu 0.3/0.8, Ni 0.5/1.2, Li2O 0.5/1.2.
+
+### 3 Inventory
+
+Tonnes, volume and grade by stage, bench, panel and material, with a CSV export.
+
+### 4 Schedule (long term)
+
+**Settings**
+
+- Period: year, quarter or month
+- Capacity: BCM or tonnes per period
+- Sinking rate: benches per stage per period
+- Stages: one after another, or together as cutbacks with a lag in benches
+- Maximum number of active stages
+
+**Drill and blast.** Optional. Separate ore and waste patterns turn it into a whole cycle, reporting holes, drill metres and explosives each period.
+
+**Outputs**
+
+- Summary KPIs and a tonnes-by-material chart
+- Period table and a numbered assumptions list
+- Bench sequence Gantt chart
+- 3D view of the pit coloured by mining period
+- Landscape PDF report with a 3D snapshot, and CSV
+- **Send to OreLogic**: rolls the schedule up to years. Then use **Import from MineCAD** on OreLogic's Schedule page.
+
+### Block model interrogator
+
+- **Constrain** to the stages (pit shells or solids), to below the topography, or to the whole model.
+- **Classify** by the material rules (combinations of elements), or by one attribute with cut-offs or text categories.
+- **Report** volume, tonnes and grades per bench and class, as a PDF (with a 3D snapshot) or CSV.
+
+### Manual volumes
+
+With no files, enter a bench inventory by stage, top RL, bottom RL, material, BCM, density and grades, or paste it from Excel. The same scheduler and reports apply.
+
+### Projects and the 3D view
+
+**Projects.** MineCAD projects, with their files, are saved in this browser's IndexedDB storage. Open, delete or start new from **Projects**. **Open the demo pit** loads a synthetic test pit.
+
+**3D view**
+
+| Action | Control |
+|---|---|
+| Rotate | Drag |
+| Pan | Right-drag or shift-drag |
+| Zoom | Scroll |
+| Fit | Double-click |
+
+- **Views:** 3D, plan, north section and east section.
+- **Colour by:** objects, blocks, bench, material, mining period or interrogation.
+- **Vertical exaggeration** and **RL clipping** sliders.
+- **Save image.**
+
+### BlastBench 3D
+
+After designing a blast, choose **3D view** next to the zoom buttons. Holes are drawn from collar to toe and coloured by hole type, firing time, charge or bench, with the bench toe outlines shown.
+
+## Roadmap
+
+| Stage | Scope | Status |
+|---|---|---|
+| 1 | OreLogic estimator, client projects, process library, financial model, risk, PDF report | **Done** |
+| 2 | MineCAD 3D, block model interrogator, ramp-led long-term schedule with drill and blast, MineCAD to OreLogic link, BlastBench 3D, consulting quotes | **Done** |
+| 3 | Quote tool pricing changes (see Pricing strategy notes). Next ideas: short-term plans from MineCAD solids (feeding Mine Scheduling); drill and blast designs on MineCAD bench solids; blending targets and plant-constrained scheduling; quotes linked to OreLogic estimates | Planned |
+
+## Source code
+
+The readable source for the tools is **not** in this public repository, because the tools are password-protected. Keep the private source bundle (`Mining-Tools-source.zip`) somewhere private (OneDrive, for example) and attach it when you start a new chat to continue development.
+
+| Path | Contents |
+|---|---|
+| `est/lib.js` | Library: phases, steps, cost lines, commodities, costing models, presets |
+| `est/engine.js` | Engine: schedule, calculators, pricing, financial model, checks, risk |
+| `est/charts.js` | SVG charts, icons and the process-flow schematic |
+| `est/ui.js` | Pages, project storage and events |
+| `est/pdf.js` | PDF report writer (no external libraries) |
+| `est/quotes.js` | Consulting quotes |
+| `est/shell.html` | Page shell and styles |
+| `cad/gl3d.js` | WebGL 3D viewer (no external libraries) |
+| `cad/core.js` | MineCAD loaders, column-grid geometry, classification, sequencing, scheduler |
+| `cad/ui.js`, `cad/shell.html`, `cad/assemble.js` | MineCAD app; assembles to `cad.html` |
+| `cad/pdflib.js` | Shared PDF writer (tables, charts, JPEG snapshots) |
+| `cad/bb3d.js` | BlastBench 3D overlay, injected at build |
+| `est/assemble.js` | Combines the files above into `est.html` |
+| `blastbench.html`, `sched.html`, `costs.html` | The other tools; `shim.js` and the theme CSS files support them |
+| `tools.tpl.html` | Workspace template (lock screen and tabs) |
+| `build.js` | Encrypts all tools into `tools.html` |
+
+To rebuild:
+
+```
+node est/assemble.js
+node cad/assemble.js
+node build.js [password]
+```
+
+Then upload the new `tools.html`. Without a password argument, `build.js` uses the current password.
