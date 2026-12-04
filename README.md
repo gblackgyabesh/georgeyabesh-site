@@ -30,7 +30,7 @@ One password opens six tabs:
 
 | Tab | Purpose |
 |---|---|
-| **OreLogic** | Explore-to-market cost estimator, financial model and consulting quotes (guide below) |
+| **OreLogic** | Explore-to-market cost estimator with its own built-in MineCAD, financial model, executive business lens and consulting quotes (guide below). Also published on its own as a standalone app |
 | **MineCAD 3D** | 3D CAD, block model interrogator and long-term schedule (guide below) |
 | **BlastBench** | Open-pit drill and blast pattern design, loading, tie-ups, printable maps and a **3D view** of every hole |
 | **Mine Scheduling** | Weekly (two-week) production planner with conformance and a PDF weekly report |
@@ -48,22 +48,80 @@ Things to know:
 
 ### The workflow
 
-The left menu runs in order:
+OreLogic v3 is one guided path, from the brief to the boardroom. Each page has **Back** and **Next** buttons. The left menu marks each step done (✓), needing attention (●) or not started (○).
+
+**Workspace**
+
+| Page | What you do there |
+|---|---|
+| **Projects** | Create, open, duplicate, export or delete client projects, grouped by client. "Back up all projects" saves every project to one file |
+| **Quotes** | Consulting quotes (see below) |
+| **Process library** | The full value chain and step descriptions for each commodity. The iron ore flow follows the Rio Tinto Pilbara process diagram |
+
+**Build the estimate**
 
 | Step | Page | What you do there |
 |---|---|---|
-| $ | **Quotes** | Consulting quotes (see below) |
-| ◆ | **Projects** | Create, open, duplicate, export or delete client projects, grouped by client. "Back up all projects" saves every project to one file. "Import project file" brings them back |
-| 1 | **Project** | Client, site, prepared by, reviewed by, revision, study class, currency and notes. Choose the perspective: **Mine operator** or **Contractor**. Changing commodity rebuilds the flow from the library |
-| 2 | **Process & scope** | The commodity's process flow. Click any step to include or exclude it; excluded steps grey out and drop out of the estimate. Presets: whole of project, feasibility scope, operations only, mining contract, drill and blast only, load and haul only, exploration programme, study and approvals, logistics only. You can also set one costing model for every included step |
-| 3 | **Schedule** | Life-of-mine volumes by year: ore kt, grade and waste kBCM. Use the generator, paste from Excel, or **Import from MineCAD**. Set densities, plant capacity (excess ore is stockpiled and fed later at blended grade), pre-production years and disturbance per Mt |
-| 4 | **Cost steps** | One included step at a time: choose the costing model, set calculator inputs, edit the cost lines |
-| 5 | **Revenue & finance** | Price, FX, royalty, recovery and payability; discount rate, tax, escalation and working capital; a WACC (CAPM) helper; cut-off grades |
-| 6 | **Results** | KPIs, annual cash flow, value bridge, spend by phase, cost or rate schedule by step, unit costs, full cash flow table, model checks |
-| 7 | **Risk & scenarios** | Tornado, spider plot, two-way grid, break-even changes, Monte Carlo, saved scenarios |
-| 8 | **Report** | A4 PDF report with selectable sections, a cash flow CSV and the project file |
+| 1 | **Brief** | Client, site, prepared and reviewed by, revision, study class, currency. **The decision**: the question the estimate must answer, objectives and stakeholders. **Approach**: classical, adaptive, visionary or shaping (predictability–malleability matrix). Choose the perspective: **Mine operator** or **Contractor** |
+| 2 | **Scope** | Click process steps in or out; presets for whole of project, feasibility, operations only, mining contract, drill and blast only and others |
+| 3 | **Volumes & mine design** | Choose where volumes come from: **From mine designs (CAD)**, **Generate from totals** or **Enter or paste by year**. The CAD option is recommended whenever mining or drill and blast is in scope, and opens MineCAD inside the page (see below) |
+| 4 | **Cost build-up** | One step at a time: costing model, calculator inputs, cost lines |
+| 5 | **Revenue & finance** | Price, FX, royalty, recovery and payability; discount rate, tax, escalation, working capital; WACC (CAPM) helper; cut-off grades |
 
-The **Process library** shows the full value chain and step descriptions for each commodity. The iron ore flow follows the Rio Tinto Pilbara process diagram.
+**Results & decisions**
+
+| Step | Page | What you do there |
+|---|---|---|
+| 6 | **Results** | KPIs, annual cash flow, value bridge, spend by phase, unit costs, cash flow table, model checks |
+| 7 | **Business lens** | Contribution and break-even (CVP), EVA and returns, ESG and carbon |
+| 8 | **Risk & scenarios** | Tornado, spider plot, two-way grid, break-even changes, Monte Carlo, saved scenarios |
+| 9 | **Decisions** | Decision tree with value of information; bid strategy in contractor view |
+| 10 | **Strategy** | Five Forces, VRIO, Three Horizons, implementation (Kotter) and balanced scorecard |
+| 11 | **Report** | A4 PDF with an **Executive lens** section, plus the cash flow CSV and the project file |
+
+**Operate**
+
+| Page | What you do there |
+|---|---|
+| **Plan vs actual** | Enter actual quantities and costs for a year. A flexible budget separates the **activity variance** (more or less work done) from the **spending and efficiency variance** (price and productivity) for every step |
+
+### Built-in mine design (MineCAD inside OreLogic)
+
+On **Volumes & mine design**, choose **From mine designs (CAD)**. MineCAD opens inside the page and is linked to the estimate. Each OreLogic project keeps its own CAD files in the browser.
+
+1. **Data**: load topography, pit or stage shells, ramp strings and a block model (Surpac .str/.dtm, DXF, OBJ, CSV). No files? Use **Manual volumes** or the demo pit.
+2. **Model** and **Inventory**: classify blocks and cut benches. The interrogator reports bench volumes, tonnes and grade.
+3. **Schedule**: run the ramp-led long-term schedule, with drill and blast if wanted.
+4. Choose **Use this schedule in the estimate**.
+
+OreLogic then takes, year by year:
+
+- ore tonnes, grade and waste volumes;
+- drill metres, holes, explosives and blasted BCM, which replace the drill and blast calculator's pattern-based quantities (the drill and blast step is switched on);
+- average mining depth. The load and haul calculator then sets haul distance = surface haul + depth ÷ ramp gradient, instead of a fixed increase per year.
+
+After any design change, re-run the schedule and send it again.
+
+### Executive business lens and where it comes from
+
+These pages put an operator's cost model into the language of a board and a CFO. They use frameworks from the AGSM @ UNSW Executive MBA (2026). AGSM does not endorse the tool.
+
+| Feature | What it shows | Course source |
+|---|---|---|
+| Contribution and break-even (CVP) | Contribution per unit, break-even volume, margin of safety, operating leverage, from the estimate's own variable and fixed costs | Accounting and Financial Management |
+| EVA and returns | EVA = NOPAT − opening invested capital × WACC each year; ROCE; DuPont split. Present value of EVA reconciles to NPV | Accounting and Financial Management; Corporate Finance |
+| Decision tree and value of information | Expected value of committing now, studying first or stopping; value of perfect information; stage-gate option value | Strategy (real options); Data Analytics |
+| Bid strategy (contractor view) | Win probability and expected profit by mark-up against a set number of competitors | Economics (game theory and auctions) |
+| Five Forces and VRIO | Industry forces radar with evidence; resources and capabilities with implications | Strategy |
+| Approach | Classical, adaptive, visionary or shaping (predictability–malleability matrix) | Strategy |
+| Three Horizons | Growth options by horizon, capital, NPV and fit | Growth and Innovation |
+| Implementation | Kotter's 8 steps for the change the project needs | Leadership; Disruption |
+| Balanced scorecard | Financial, stakeholder and ESG, operations, learning and confidence measures | Strategy |
+| Plan vs actual | Flexible budget, activity and spending variances | Accounting and Financial Management (Unit 10) |
+| ESG and carbon | Scope 1 from diesel and explosives, Scope 2 from power; Safeguard Mechanism threshold (100,000 t CO2-e); optional carbon cost | Strategy; Growth and Innovation |
+| Estimate confidence | Share of cost lines and value replaced with project rates instead of library placeholders | — |
+
+Emission factors are defaults (diesel 2.68 kg CO2-e/L, grid 0.51 kg/kWh, explosives 0.17 t/t). Check them against the current National Greenhouse Accounts Factors.
 
 ### Commodities
 
@@ -306,7 +364,7 @@ Tonnes, volume and grade by stage, bench, panel and material, with a CSV export.
 - Bench sequence Gantt chart
 - 3D view of the pit coloured by mining period
 - Landscape PDF report with a 3D snapshot, and CSV
-- **Send to OreLogic**: rolls the schedule up to years. Then use **Import from MineCAD** on OreLogic's Schedule page.
+- **Send to OreLogic**: in the standalone MineCAD tab, rolls the schedule up to years for **Import from MineCAD**. Inside OreLogic the button is **Use this schedule in the estimate** and applies it directly.
 
 ### Block model interrogator
 
@@ -346,7 +404,8 @@ After designing a blast, choose **3D view** next to the zoom buttons. Holes are 
 |---|---|---|
 | 1 | OreLogic estimator, client projects, process library, financial model, risk, PDF report | **Done** |
 | 2 | MineCAD 3D, block model interrogator, ramp-led long-term schedule with drill and blast, MineCAD to OreLogic link, BlastBench 3D, consulting quotes | **Done** |
-| 3 | Quote tool pricing changes (see Pricing strategy notes). Next ideas: short-term plans from MineCAD solids (feeding Mine Scheduling); drill and blast designs on MineCAD bench solids; blending targets and plant-constrained scheduling; quotes linked to OreLogic estimates | Planned |
+| 3 | OreLogic v3: guided workflow, built-in MineCAD with depth-driven haulage and CAD drill and blast quantities, executive business lens (CVP, EVA, decisions, bid strategy, strategy frameworks, ESG), plan vs actual, executive PDF section | **Done** |
+| 4 | Quote tool pricing changes (see Pricing strategy notes). Next ideas: short-term plans from MineCAD solids (feeding Mine Scheduling); drill and blast designs on MineCAD bench solids; blending targets and plant-constrained scheduling; quotes linked to OreLogic estimates | Planned |
 
 ## Source code
 
@@ -357,7 +416,8 @@ The readable source for the tools is **not** in this public repository, because 
 | `est/lib.js` | Library: phases, steps, cost lines, commodities, costing models, presets |
 | `est/engine.js` | Engine: schedule, calculators, pricing, financial model, checks, risk |
 | `est/charts.js` | SVG charts, icons and the process-flow schematic |
-| `est/ui.js` | Pages, project storage and events |
+| `est/ui.js` | Pages, guided workflow, embedded MineCAD link, project storage and events |
+| `est/biz.js` | Executive lens: CVP, EVA, decisions, bid, strategy frameworks, plan vs actual and the PDF executive section |
 | `est/pdf.js` | PDF report writer (no external libraries) |
 | `est/quotes.js` | Consulting quotes |
 | `est/shell.html` | Page shell and styles |
@@ -366,7 +426,7 @@ The readable source for the tools is **not** in this public repository, because 
 | `cad/ui.js`, `cad/shell.html`, `cad/assemble.js` | MineCAD app; assembles to `cad.html` |
 | `cad/pdflib.js` | Shared PDF writer (tables, charts, JPEG snapshots) |
 | `cad/bb3d.js` | BlastBench 3D overlay, injected at build |
-| `est/assemble.js` | Combines the files above into `est.html` |
+| `est/assemble.js` | Combines the files above into `est.html`, embedding `cad.html` (so assemble MineCAD first) |
 | `blastbench.html`, `sched.html`, `costs.html` | The other tools; `shim.js` and the theme CSS files support them |
 | `tools.tpl.html` | Workspace template (lock screen and tabs) |
 | `build.js` | Encrypts all tools into `tools.html` |
@@ -374,8 +434,8 @@ The readable source for the tools is **not** in this public repository, because 
 To rebuild:
 
 ```
-node est/assemble.js
 node cad/assemble.js
+node est/assemble.js
 node build.js [password]
 ```
 
