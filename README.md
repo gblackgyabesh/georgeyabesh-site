@@ -9,10 +9,10 @@ Personal site of George Yabesh. Hosted free on GitHub Pages from this repository
 | File | What it is |
 |---|---|
 | `index.html` | The public site: profile, experience, projects, contact |
-| `tools.html` | A private, password-protected page. Its contents are encrypted and it is not linked from the site |
+| `tools.html` | A private, password-protected page. Its contents are encrypted. The site shows only a small Tools link in the menu, with no description of what is inside |
 | `George-Yabesh-Resume.pdf` | Two-page resume linked from the site |
 | `og-image.png` | Preview image for links shared on LinkedIn, Teams and similar |
-| `robots.txt`, `sitemap.xml` | Search engine files. `tools.html` is marked `noindex`, left out of the sitemap and not linked |
+| `robots.txt`, `sitemap.xml` | Search engine files. `tools.html` is marked `noindex`, left out of the sitemap, and its menu link is `nofollow` |
 | `CNAME` | Custom domain for GitHub Pages |
 | `README.md` | This file |
 
