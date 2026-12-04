@@ -149,7 +149,7 @@ Check each asset class before use; the ATO updates the determination.
 On the **Report** page:
 
 - **PDF (A4)** in the brand colours: cover, executive summary, document control, key measures, executive lens, process flow, mining schedule with load and haul profile, drill and blast quantities, product and revenue by year, cost estimate and unit costs by year, fleet build-up, capital and D&A, cost build-up by step, financial results, NPV summary, EBITDA to free cash flow, discounted cash flow, revenue, finance and tax assumptions, emissions, sensitivity, break-evens, scenarios and Monte Carlo, model checks. Choose the sections to include.
-- **PowerPoint (.pptx)**: about 24 widescreen slides in the brand colours, with charts as images and tables as real PowerPoint tables you can edit: executive summary, NPV, cash flow, production, costs, capital and D&A, fleet, sensitivity, business lens, decision tree, strategy, scope, schedule, cost build-up, DCF, ESG, scorecard, Monte Carlo and the basis of estimate.
+- **PowerPoint (.pptx)**: 13 widescreen slides in a bright, light style (colour tiles, rounded cards, gradient cover), with charts as images and tables as real PowerPoint tables you can edit: cover, executive summary with value bridge, cash flow and NPV, mining and drill & blast, costs, capital, D&A and fleet, risk, business lens and decision, strategy, ESG and scorecard, scope and cost build-up, finance and DCF, basis and checks.
 
 ### Executive business lens and where it comes from
 
@@ -462,7 +462,7 @@ Built to produce the same weekly plan as the **Parker Range Planning Template v2
 | Page | Input (same columns as the template sheet) |
 |---|---|
 | Plan setup | Site, week start, people, branding (logo, company, footer), **colour theme** (brand or the template colours) |
-| Block data | Data sheet, columns A to D: Shot, Actual Total Block Volume, Block, Flitch. Pit, bench, pattern, IDs and material are worked out |
+| Block data | Copy **only columns A to D** of the Data sheet (Shot, Actual Total Block Volume, Block, Flitch) and paste anywhere on the page: it loads straight away. Columns E to K (Shot ID, Material, Classification, Pit, Bench RL, Pattern, Shot+Block_ID) are filled in. Choose replace or add, and undo the last paste |
 | Excavator plans | EX sheets: shift hours (scheduled, maintenance, not required), dig rate, and the blocks in dig order with % to mine and lock BCM. Hours fill shift by shift |
 | Drill & blast | Drill and blast schedule sheets: shots, patterns, rigs, hours, explosive per hole, days load to fire. Drill complete, load and fire dates are calculated |
 | Actuals, Last week plan | Last week's mining, drilling and blasting by day for conformance |
