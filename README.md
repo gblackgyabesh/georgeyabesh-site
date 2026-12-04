@@ -26,7 +26,7 @@ Visitor analytics: GoatCounter (account `georgeyabesh`). Resume downloads are lo
 
 ## Mining Tools workspace (`tools.html`)
 
-One password opens four tabs:
+One password opens five tabs (the fifth is Training, an animated step-by-step course through the suite):
 
 | Tab | Purpose |
 |---|---|
@@ -131,6 +131,21 @@ On **Results & NPV** and in the report:
 - the **discounted cash flow** by year: free cash flow before and after tax, discount factor, present value and cumulative present value.
 
 All use the same timing as the model (end-of-year or mid-year discounting, real dollars).
+
+### Sensitivity the AGSM way, and hover notes
+
+- **Sensitivity analysis** (Risk & scenarios): each input moves on its own to its pessimistic and optimistic value, with everything else at base, and NPV is recalculated (AGSM Corporate Finance). Defaults start from the AusIMM accuracy for the study class; change any value.
+- **Scenario analysis**: pessimistic, base and optimistic cases with probabilities give the expected NPV, standard deviation, coefficient of variation and the chance of a loss.
+- **Hover notes**: hover any underlined title, measure, menu step or costing model for a short summary and its source (AGSM, AusIMM Cost Estimation Handbook, ATO).
+- **AusIMM reference values**: study-class accuracy and contingency, mechanical availability by machine, and bucket fill factors by fragmentation (set the fill factor from a fragmentation list on Fleet & people).
+
+### Volumes between RLs (default without designs)
+
+Top and bottom RL, level height, pit area at top and bottom, and the share of each level in each grade. Levels taper, are mined top down at the movement rate, and feed the schedule. Switch to the mine design when it is loaded.
+
+### Study document
+
+A consultant-style study built from the live model: cover, document control and revision history, table of contents, numbered sections and sub-sections, numbered tables and figures, and a footer with the document number. Sections follow a definitive feasibility study (executive summary, introduction, mining considerations, methodology, design and schedule, operations, cost estimates, financials, ESG, risks, next steps, basis). Edit any section in plain text: `{{npv}}` style tokens stay live, `[[cashflow]]` places a figure, `## ` starts a sub-section. Add, remove, reorder, switch off, set the logo and colours, then download the PDF.
 
 ### Depreciation and amortisation (ATO effective lives)
 
@@ -369,6 +384,12 @@ Drop files in, several at a time.
 | Datamine `.dm` | Read directly |
 | Datamine `.fbm`, Vulcan `.bmf`, Surpac `.mdl`, binary Micromine `.dat` | Closed or undocumented binaries: export to CSV from the package first (text Micromine `.dat` reads directly) |
 
+**Blocks as boxes.** Block models draw as real blocks with edges. Colour by material class or any attribute, show all blocks, only blocks inside the pits, or ore only, and click a block to read its attributes.
+
+**Pits and levels.** Nested pit shells are handled: each pit takes only what earlier pits have not. The level builder slices from a start RL at a set interval down to the pit bottom (for example 400 RL every 6 m). The inventory and the interrogator report every pit on every level, and export a **PDF and an Excel (.xlsx) report** of the volume and tonnes of each class, with tonne-weighted grades of the selected attributes.
+
+**Block scheduler (tab 5).** Turns pits and levels into named dig blocks, `Pit_LowerRL_HG01`, numbered from the largest block down (codes per material class, small slivers folded into the nearest block). Choose a start date, reporting period, rate, availability and working days, a sequence (pit by pit top down, staggered cutbacks, or all pits by level), the pit order and the order within a level, then run. Results: finishing date, life-of-mine chart, period table, pit and level timeline and block start and finish dates, exported to Excel and PDF. Blocks can also be entered or pasted by hand and scheduled the same way.
+
 **Stage solids.** When a pit shell and a topography surface are loaded, MineCAD builds a closed solid for each stage: from the shell up to the topography, just inside the shell. The solids appear on the Data page, report their volume, and are what the inventory and scheduler use. With a block model loaded, the selected attributes give the tonnes and grades inside each solid.
 
 - **Solids.** Closed triangulations are detected as solids. You can change the type of any triangulation.
@@ -455,6 +476,16 @@ With no files, enter a bench inventory by stage, top RL, bottom RL, material, BC
 - **Display** panel: faces, faces + edges or edges only (also per object on the Data page); colour by elevation; contours at any interval; string width; sun direction and height; vertical exaggeration; RL clipping; orthographic camera; ground grid; and **cut the pit into the topography**, which hides design surfaces where they sit on the ground and the ground where the pit lies below it.
 - **Save image.**
 
+## BlastBench additions
+
+- **3D view**: collars, stemming in grey, the charge column coloured by hole type, firing time, charge or bench, with the pit design underneath; plan and section views.
+- **Control row**: before the tie, choose the control row per block (or for all blocks): auto control line, front row at the free face, a row number, or a drawn control line. *Echelon from control row* ties the control row at the row delay and each row back hole to hole.
+- **Rows and starting point once for all blocks**: with *All blocks* selected, row direction, first hole and tie style apply to every block.
+- **Ramps on grade**: holes between the floor toe and the crest where the design slopes gently are drilled with their toes on the ramp grade.
+- **Precon**: double or triple bench per block (or a `precon` label in the block master) drills to the next level; ramp holes in precon follow the grade down.
+- **Nonel summary**: surface connectors by delay and length, downhole detonators by delay and length, and the lead-in, on the tie-up map, the summary table and the design sheet.
+- **Design summary sheet**: the first map in the PDF. Company name, logo and colours (brand, Parker Range palette or classic), project block, pattern columns (production, precon, ramp, wall), totals, Nonel summary, comments, design checklist and sign-off.
+
 ## Mine Scheduling: user guide
 
 Built to produce the same weekly plan as the **Parker Range Planning Template v2**, with the same inputs.
@@ -500,6 +531,7 @@ The readable source for the tools is **not** in this public repository, because 
 | `est/charts.js` | SVG charts, icons and the process-flow schematic |
 | `est/ui.js` | Pages, guided workflow, Mine design link, project storage and events |
 | `est/fleet.js`, `est/fleetui.js` | Fleet and crew build-up engine and pages, quick estimators |
+| `est/sens.js`, `est/study.js`, `est/tips.js` | AGSM sensitivity and scenarios; the study document; hover notes |
 | `est/ato.js` | ATO effective life classes and helpers |
 | `est/pptx.js`, `est/deck.js` | PowerPoint writer (no libraries) and the OreLogic deck |
 | `est/versions.js` | Project versions, archive and recovery |
@@ -508,6 +540,7 @@ The readable source for the tools is **not** in this public repository, because 
 | `est/quotes.js` | Consulting quotes |
 | `est/shell.html` | Page shell and styles |
 | `cad/gl3d.js` | WebGL 3D viewer v2: lit faces, edges, contours, thick lines, pit surface mesh, probe and measure (no external libraries) |
+| `cad/bsched.js`, `cad/xlsx.js` | Pit and level reports and the block scheduler; Excel writer (no libraries) |
 | `cad/bmload.js` | Streaming block model reader (CSV, Vulcan CSV, Datamine .dm) |
 | `cad/core.js` | MineCAD loaders, column-grid geometry, classification, sequencing, scheduler |
 | `cad/ui.js`, `cad/shell.html`, `cad/assemble.js` | MineCAD app; assembles to `cad.html` |
@@ -515,6 +548,7 @@ The readable source for the tools is **not** in this public repository, because 
 | `cad/bb3d.js` | BlastBench 3D overlay, injected at build |
 | `est/assemble.js` | Combines the files above into `est.html`, embedding `cad.html` (so assemble MineCAD first) |
 | `sched2/model.js`, `sched2/report.js`, `sched2/app.js`, `sched2/shell.html`, `sched2/assemble.js` | Mine Scheduling v2 (calculations, 18-page report, app); assembles to `sched_v2.html`, copied to `sched.html` (the old version is kept as `sched_v1_legacy.html`) |
+| `academy.html` | Training: the animated course (Training tab) |
 | `blastbench.html`, `sched.html` | The other tools; `shim.js` and the theme CSS files support them. `costs.html` (Fleet Costs classic) is retired from the workspace and kept only for reference |
 | `tools.tpl.html` | Workspace template (lock screen and tabs) |
 | `build.js` | Encrypts all tools into `tools.html` |
