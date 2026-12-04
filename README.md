@@ -26,14 +26,14 @@ Visitor analytics: GoatCounter (account `georgeyabesh`). Resume downloads are lo
 
 ## Mining Tools workspace (`tools.html`)
 
-One password opens five tabs:
+One password opens four tabs:
 
 | Tab | Purpose |
 |---|---|
 | **OreLogic** | The costing tool: brief to boardroom, with its own Mine design, first-principles fleet and crews (the former Fleet Costs), NPV summary, business lens, versioned projects and consulting quotes (guide below). Also published on its own as a standalone app |
 | **MineCAD 3D** | Stand-alone 3D CAD for quick day-to-day analysis: shaded triangulations, strings, block models, probe and measure, interrogator and long-term schedule (guide below) |
 | **BlastBench** | Open-pit drill and blast pattern design, loading, tie-ups, printable maps and a **3D view** of every hole |
-| **Mine Scheduling** | Weekly (two-week) production planner with conformance and a PDF weekly report |
+| **Mine Scheduling** | Weekly (two-week) production planner built on the Parker Range Planning Template v2: same input columns (paste from the CSV or Excel sheets), same 18-page weekly report (guide below) |
 
 Things to know:
 
@@ -131,6 +131,25 @@ On **Results & NPV** and in the report:
 - the **discounted cash flow** by year: free cash flow before and after tax, discount factor, present value and cumulative present value.
 
 All use the same timing as the model (end-of-year or mid-year discounting, real dollars).
+
+### Depreciation and amortisation (ATO effective lives)
+
+The NPV is after tax, and tax is reduced by **tax depreciation** (decline in value):
+
+- Every capital line and fleet unit carries an **ATO asset class**, preset from the ATO effective life determination (Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025, Tables A and B). Examples: excavators and haul trucks 10 years, loaders 8, dozers 9, drill rigs 10, crushers 25, buildings and camp 40 (Division 43, 2.5%), mine development over the life of mine.
+- Pick a class and the life and rate fill in; choose **Self-assessed** to type your own life.
+- **Diminishing value** (200% ÷ life, the default) or **prime cost** (100% ÷ life), on the Finance page.
+- Anything not written off by closure is written off in the closure year.
+- D&A is a non-cash cost: it lowers taxable income, not cash. The **From EBITDA to free cash flow** table shows how it enters the NPV, and the **NPV of the tax shield** is the NPV with D&A less the NPV without it.
+
+Check each asset class before use; the ATO updates the determination.
+
+### Reports: PDF and PowerPoint
+
+On the **Report** page:
+
+- **PDF (A4)** in the brand colours: cover, executive summary, document control, key measures, executive lens, process flow, mining schedule with load and haul profile, drill and blast quantities, product and revenue by year, cost estimate and unit costs by year, fleet build-up, capital and D&A, cost build-up by step, financial results, NPV summary, EBITDA to free cash flow, discounted cash flow, revenue, finance and tax assumptions, emissions, sensitivity, break-evens, scenarios and Monte Carlo, model checks. Choose the sections to include.
+- **PowerPoint (.pptx)**: about 24 widescreen slides in the brand colours, with charts as images and tables as real PowerPoint tables you can edit: executive summary, NPV, cash flow, production, costs, capital and D&A, fleet, sensitivity, business lens, decision tree, strategy, scope, schedule, cost build-up, DCF, ESG, scorecard, Monte Carlo and the basis of estimate.
 
 ### Executive business lens and where it comes from
 
@@ -340,7 +359,17 @@ Drop files in, several at a time.
 |---|---|
 | Triangulations (surfaces and solids) | Surpac `.dtm` loaded with its `.str`; DXF `3DFACE` and polyface meshes, as exported by Vulcan, Deswik or Datamine; OBJ |
 | Strings (polylines and polygons) | Surpac `.str`; DXF polylines, lightweight polylines and lines |
-| Block models | CSV with centroid X, Y, Z, block sizes and attributes. Headers such as `XC/YC/ZC/XINC`, `X_CENTRE/DIM_X`, `XLENGTH` and `EAST/NORTH/RL` are detected; you can correct the columns. Sub-blocked models work |
+| Block models | Vulcan CSV export (with its header preamble), Datamine `.dm` (binary, single and double precision), any CSV or text file with centroid X, Y, Z, block sizes and attributes. Headers such as `XC/YC/ZC/XINC`, `X_CENTRE/DIM_X`, `XLENGTH` and `EAST/NORTH/RL` are detected; you can correct the columns. Sub-blocked models work |
+
+**Large block models.** Files are read in 8 MB chunks, so multi-million-block models load (a 1.7 million block Vulcan CSV takes a few seconds). Every attribute is kept; tick the grade attributes to report. The model is stored with the project in the browser and reloads when you open it. If the coordinates are local, enter the origin and bearing (read from the Vulcan header when present) and choose **Move local coordinates to world**.
+
+| Format | Support |
+|---|---|
+| Vulcan CSV, CSV/TXT | Read directly |
+| Datamine `.dm` | Read directly |
+| Datamine `.fbm`, Vulcan `.bmf`, Surpac `.mdl`, binary Micromine `.dat` | Closed or undocumented binaries: export to CSV from the package first (text Micromine `.dat` reads directly) |
+
+**Stage solids.** When a pit shell and a topography surface are loaded, MineCAD builds a closed solid for each stage: from the shell up to the topography, just inside the shell. The solids appear on the Data page, report their volume, and are what the inventory and scheduler use. With a block model loaded, the selected attributes give the tonnes and grades inside each solid.
 
 - **Solids.** Closed triangulations are detected as solids. You can change the type of any triangulation.
 - **Vulcan native files.** Vulcan `.00t` triangulations are a closed binary format, so export them to DXF first.
@@ -426,6 +455,25 @@ With no files, enter a bench inventory by stage, top RL, bottom RL, material, BC
 - **Display** panel: faces, faces + edges or edges only (also per object on the Data page); colour by elevation; contours at any interval; string width; sun direction and height; vertical exaggeration; RL clipping; orthographic camera; ground grid; and **cut the pit into the topography**, which hides design surfaces where they sit on the ground and the ground where the pit lies below it.
 - **Save image.**
 
+## Mine Scheduling: user guide
+
+Built to produce the same weekly plan as the **Parker Range Planning Template v2**, with the same inputs.
+
+| Page | Input (same columns as the template sheet) |
+|---|---|
+| Plan setup | Site, week start, people, branding (logo, company, footer), **colour theme** (brand or the template colours) |
+| Block data | Data sheet, columns A to D: Shot, Actual Total Block Volume, Block, Flitch. Pit, bench, pattern, IDs and material are worked out |
+| Excavator plans | EX sheets: shift hours (scheduled, maintenance, not required), dig rate, and the blocks in dig order with % to mine and lock BCM. Hours fill shift by shift |
+| Drill & blast | Drill and blast schedule sheets: shots, patterns, rigs, hours, explosive per hole, days load to fire. Drill complete, load and fire dates are calculated |
+| Actuals, Last week plan | Last week's mining, drilling and blasting by day for conformance |
+| Report content | Commentary, images (weather, workshop, ROM, dumps, dewatering), geology status, ancillary works |
+
+Paste straight from Excel or a CSV; a header row is skipped.
+
+**Weekly report**: cover and 18 pages in the template's order: introduction, last week conformance, weekly plan summary, weather, workshop, drill and blast plan, schedule and images, geology, mining schedule weeks 1 and 2, mining, broken stock, ancillary, ROM balances, ROM, waste dumps, dewatering. Download as PDF.
+
+**File**: export and import the plan file, **roll forward one week** (week 2 becomes week 1), and **issue plan** to keep a dated copy.
+
 ### BlastBench 3D
 
 After designing a blast, choose **3D view** next to the zoom buttons. Holes are drawn from collar to toe and coloured by hole type, firing time, charge or bench, with the bench toe outlines shown.
@@ -438,6 +486,7 @@ After designing a blast, choose **3D view** next to the zoom buttons. Holes are 
 | 2 | MineCAD 3D, block model interrogator, ramp-led long-term schedule with drill and blast, MineCAD to OreLogic link, BlastBench 3D, consulting quotes | **Done** |
 | 3 | OreLogic v3: guided workflow, built-in MineCAD with depth-driven haulage and CAD drill and blast quantities, executive business lens (CVP, EVA, decisions, bid strategy, strategy frameworks, ESG), plan vs actual, executive PDF section | **Done** |
 | 4 | OreLogic v4: one costing tool (Fleet Costs merged as Fleet & people), its own Mine design with auto-update, project versions, archive and recovery, NPV summary and discounted cash flow; MineCAD viewer with shaded faces, edges, contours, thick strings, pit surface, probe and measure | **Done** |
+| 4a | OreLogic v4.1: tax D&A on ATO effective lives in the NPV, PowerPoint deck, brand PDF report, more charts. Mine Scheduling v2 on the Parker Range template. MineCAD large block models (Vulcan CSV, Datamine .dm) and stage solids | **Done** |
 | 5 | Quote tool pricing changes (see Pricing strategy notes). Next ideas: short-term plans from MineCAD solids (feeding Mine Scheduling); drill and blast designs on MineCAD bench solids; blending targets and plant-constrained scheduling; quotes linked to OreLogic estimates | Planned |
 
 ## Source code
@@ -451,17 +500,21 @@ The readable source for the tools is **not** in this public repository, because 
 | `est/charts.js` | SVG charts, icons and the process-flow schematic |
 | `est/ui.js` | Pages, guided workflow, Mine design link, project storage and events |
 | `est/fleet.js`, `est/fleetui.js` | Fleet and crew build-up engine and pages, quick estimators |
+| `est/ato.js` | ATO effective life classes and helpers |
+| `est/pptx.js`, `est/deck.js` | PowerPoint writer (no libraries) and the OreLogic deck |
 | `est/versions.js` | Project versions, archive and recovery |
 | `est/biz.js` | Executive lens: CVP, EVA, decisions, bid, strategy frameworks, plan vs actual and the PDF executive section |
 | `est/pdf.js` | PDF report writer (no external libraries) |
 | `est/quotes.js` | Consulting quotes |
 | `est/shell.html` | Page shell and styles |
 | `cad/gl3d.js` | WebGL 3D viewer v2: lit faces, edges, contours, thick lines, pit surface mesh, probe and measure (no external libraries) |
+| `cad/bmload.js` | Streaming block model reader (CSV, Vulcan CSV, Datamine .dm) |
 | `cad/core.js` | MineCAD loaders, column-grid geometry, classification, sequencing, scheduler |
 | `cad/ui.js`, `cad/shell.html`, `cad/assemble.js` | MineCAD app; assembles to `cad.html` |
 | `cad/pdflib.js` | Shared PDF writer (tables, charts, JPEG snapshots) |
 | `cad/bb3d.js` | BlastBench 3D overlay, injected at build |
 | `est/assemble.js` | Combines the files above into `est.html`, embedding `cad.html` (so assemble MineCAD first) |
+| `sched2/model.js`, `sched2/report.js`, `sched2/app.js`, `sched2/shell.html`, `sched2/assemble.js` | Mine Scheduling v2 (calculations, 18-page report, app); assembles to `sched_v2.html`, copied to `sched.html` (the old version is kept as `sched_v1_legacy.html`) |
 | `blastbench.html`, `sched.html` | The other tools; `shim.js` and the theme CSS files support them. `costs.html` (Fleet Costs classic) is retired from the workspace and kept only for reference |
 | `tools.tpl.html` | Workspace template (lock screen and tabs) |
 | `build.js` | Encrypts all tools into `tools.html` |
@@ -471,6 +524,7 @@ To rebuild:
 ```
 node cad/assemble.js
 node est/assemble.js
+node sched2/assemble.js && cp sched_v2.html sched.html
 node build.js [password]
 ```
 
